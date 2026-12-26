@@ -1,3 +1,4 @@
+
 import os
 import json
 import urllib.request
@@ -12,16 +13,38 @@ def home():
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    message = request.json.get("message", "")
+    body = request.get_json(silent=True) or {}
+    message = body.get("message", "").strip()
+    history = body.get("history", [])
     key = os.environ.get("GEMINI_API_KEY")
 
     if not key:
         return jsonify({"reply": "API Key missing"}), 500
 
+    if not message:
+        return jsonify({"reply": "Please enter a message"}), 400
+
+    contents = []
+
+    for item in history[-20:]:
+        role = item.get("role")
+        text = item.get("text", "")
+
+        if role in ["user", "model"] and text:
+            contents.append({
+                "role": role,
+                "parts": [{"text": text}]
+            })
+
+    contents.append({
+        "role": "user",
+        "parts": [{"text": message}]
+    })
+
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + key
 
     data = json.dumps({
-        "contents": [{"parts": [{"text": message}]}]
+        "contents": contents
     }).encode("utf-8")
 
     req = urllib.request.Request(
