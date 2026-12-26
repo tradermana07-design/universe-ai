@@ -4,153 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
 <title>UNIVERSE AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101114;
+ color:#f5f5f5;
+ font-family:Arial,sans-serif;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
 }
-
-body {
-  margin: 0;
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 16px;
+ border-bottom:1px solid #303036;
+ background:#17181c;
 }
-
-header {
-  height: 65px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  background: #101a2b;
-  border-bottom: 1px solid #26334a;
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:38px;height:38px;border-radius:50%;
+ background:linear-gradient(135deg,#8b5cf6,#22d3ee);
+ display:grid;place-items:center;
+ font-size:21px;font-weight:bold;
 }
-
-.logo {
-  font-size: 20px;
-  font-weight: bold;
-  color: #65caff;
+.brand h2{font-size:18px;margin:0}
+.brand small{color:#aaa;font-size:10px}
+button{cursor:pointer}
+.header-btn{
+ background:#292a30;color:white;
+ border:1px solid #41424a;
+ border-radius:9px;padding:9px 12px;
 }
-
-.clear {
-  background: #26344c;
-  border: 0;
-  color: white;
-  padding: 10px 13px;
-  border-radius: 9px;
+#chat{
+ flex:1;overflow-y:auto;
+ padding:20px 14px 25px;
+ width:100%;max-width:850px;
+ margin:auto;
 }
-
-main {
-  max-width: 800px;
-  margin: auto;
-  height: calc(100dvh - 140px);
-  display: flex;
-  flex-direction: column;
+.welcome{
+ text-align:center;
+ margin:13vh auto 30px;
 }
-
-.welcome {
-  text-align: center;
-  margin: auto 15px;
+.welcome .biglogo{
+ width:75px;height:75px;border-radius:50%;
+ margin:auto auto 20px;
+ background:linear-gradient(135deg,#8b5cf6,#22d3ee);
+ display:grid;place-items:center;
+ font-size:38px;
 }
-
-.orb {
-  width: 95px;
-  height: 95px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #b8f1ff, #249cff 40%, #5c28c8 75%, #11172f);
-  box-shadow: 0 0 35px #287dff;
+.welcome h1{font-size:27px;margin:10px}
+.welcome p{color:#aaa;font-size:14px}
+.message{
+ display:flex;margin:20px 0;
+ gap:10px;align-items:flex-start;
 }
-
-.welcome h1 {
-  color: #73ceff;
-  font-size: 27px;
+.avatar{
+ width:32px;height:32px;flex-shrink:0;
+ border-radius:50%;display:grid;place-items:center;
+ background:#292a32;font-size:16px;
 }
-
-.welcome p {
-  color: #9aaac2;
+.user .avatar{background:#3c315f}
+.content{
+ max-width:90%;line-height:1.65;
+ font-size:15px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-#chat {
-  display: none;
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px 13px;
+.user .content{
+ background:#292a30;
+ padding:11px 15px;border-radius:17px;
 }
-
-.message {
-  padding: 13px 15px;
-  margin: 12px 0;
-  border-radius: 15px;
-  max-width: 88%;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.bot .content{padding:4px 0}
+.content img{
+ display:block;max-width:100%;
+ border-radius:12px;margin-top:12px;
 }
-
-.user {
-  background: #155b99;
-  margin-left: auto;
-  border-bottom-right-radius: 4px;
+.download{
+ display:inline-block;margin-top:10px;
+ color:#a5b4fc;text-decoration:none;
 }
-
-.ai {
-  background: #18253a;
-  margin-right: auto;
-  border-bottom-left-radius: 4px;
+.input-area{
+ padding:12px 12px 8px;
+ background:#101114;
 }
-
-.bottom {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 12px;
-  background: #101a2b;
-  border-top: 1px solid #26334a;
+.input-box{
+ max-width:850px;margin:auto;
+ border:1px solid #41424a;
+ border-radius:20px;
+ background:#202126;
+ padding:10px;
 }
-
-.input-area {
-  max-width: 800px;
-  margin: auto;
-  display: flex;
-  gap: 9px;
+#prompt{
+ width:100%;resize:none;
+ background:transparent;border:0;outline:0;
+ color:white;font-size:16px;
+ min-height:42px;max-height:130px;
+ padding:9px;
 }
-
-textarea {
-  flex: 1;
-  resize: none;
-  height: 48px;
-  max-height: 110px;
-  border-radius: 13px;
-  border: 1px solid #354761;
-  background: #18253a;
-  color: white;
-  padding: 14px;
-  outline: none;
-  font-size: 15px;
+.controls{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:7px;
+ flex-wrap:wrap;
 }
-
-.send {
-  width: 55px;
-  border: 0;
-  border-radius: 13px;
-  background: #1689e9;
-  color: white;
-  font-size: 22px;
+.tools{display:flex;gap:7px;flex-wrap:wrap}
+.tool{
+ background:#303139;color:#eee;
+ border:0;border-radius:10px;
+ padding:10px 12px;font-size:13px;
 }
-
-.send:disabled {
-  opacity: 0.5;
+.tool.active{background:#5944a3}
+.send{
+ background:#fff;color:#111;
+ border:0;border-radius:11px;
+ width:42px;height:40px;
+ font-size:20px;font-weight:bold;
 }
-
-.status {
-  text-align: center;
-  color: #8294ae;
-  font-size: 11px;
-  margin-top: 7px;
+.hint{
+ text-align:center;color:#85858c;
+ font-size:10px;padding:8px 4px 0;
+}
+.status{color:#aaa;font-size:12px;margin:8px 0}
+.typing{color:#aaa;font-size:13px}
+@media(max-width:480px){
+ .welcome{margin-top:12vh}
+ .welcome h1{font-size:23px}
+ .tool{padding:9px;font-size:12px}
 }
 </style>
 </head>
@@ -158,158 +142,280 @@ textarea {
 <body>
 
 <header>
-  <div class="logo">🌌 UNIVERSE AI</div>
-  <button class="clear" onclick="clearChat()">Clear Chat</button>
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div>
+   <h2>UNIVERSE AI</h2>
+   <small>Your AI Assistant</small>
+  </div>
+ </div>
+ <button class="header-btn" id="clearBtn">New Chat +</button>
 </header>
 
-<main>
-  <div class="welcome" id="welcome">
-    <div class="orb"></div>
-    <h1>UNIVERSE AI</h1>
-    <p>आपका अपना AI असिस्टेंट। मुझसे कुछ भी पूछिए!</p>
-  </div>
-
-  <div id="chat"></div>
+<main id="chat">
+ <div class="welcome" id="welcome">
+  <div class="biglogo">✦</div>
+  <h1>नमस्ते! मैं UNIVERSE AI हूँ</h1>
+  <p>आज मैं आपकी किस तरह मदद कर सकता हूँ?</p>
+ </div>
 </main>
 
-<div class="bottom">
-  <div class="input-area">
-    <textarea id="message" placeholder="Message UNIVERSE AI..."></textarea>
-    <button class="send" id="send" onclick="sendMessage()">➤</button>
+<div class="input-area">
+ <div class="input-box">
+  <textarea id="prompt" placeholder="UNIVERSE AI से कुछ भी पूछें..." rows="1"></textarea>
+
+  <div class="controls">
+   <div class="tools">
+    <button class="tool active" id="chatMode">💬 Chat</button>
+    <button class="tool" id="imageMode">🎨 Create Image</button>
+    <button class="tool" id="micBtn">🎤 Voice</button>
+    <button class="tool" id="soundBtn">🔊 Voice Reply</button>
+   </div>
+   <button class="send" id="sendBtn">↑</button>
   </div>
-  <div class="status" id="status">AI Assistant • Online</div>
+ </div>
+ <div class="hint">UNIVERSE AI can make mistakes. Check important information.</div>
 </div>
 
 <script>
+const chat = document.getElementById("chat");
+const promptBox = document.getElementById("prompt");
+const sendBtn = document.getElementById("sendBtn");
+const chatMode = document.getElementById("chatMode");
+const imageMode = document.getElementById("imageMode");
+const micBtn = document.getElementById("micBtn");
+const soundBtn = document.getElementById("soundBtn");
+
+let mode = "chat";
+let voiceReply = false;
+let busy = false;
+
+const STORAGE_KEY = "universe_ai_history_v2";
 let history = [];
 
 try {
-  history = JSON.parse(localStorage.getItem("universe_history") || "[]");
-  if (!Array.isArray(history)) history = [];
-} catch (e) {
-  history = [];
+ history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+ if (!Array.isArray(history)) history = [];
+} catch(e) {
+ history = [];
 }
 
-const chat = document.getElementById("chat");
-const welcome = document.getElementById("welcome");
-const input = document.getElementById("message");
-const send = document.getElementById("send");
-const statusText = document.getElementById("status");
+function saveHistory(){
+ try {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(history.slice(-40)));
+ } catch(e) {}
+}
 
-function saveHistory() {
-  try {
-    localStorage.setItem("universe_history", JSON.stringify(history));
-  } catch (e) {
-    statusText.textContent = "Storage full";
+function addMessage(role,text,image=null){
+ const welcome = document.getElementById("welcome");
+ if(welcome) welcome.remove();
+
+ const row = document.createElement("div");
+ row.className = "message " + (role==="user"?"user":"bot");
+
+ const avatar = document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=role==="user"?"👤":"✦";
+
+ const content = document.createElement("div");
+ content.className="content";
+ content.textContent=text || "";
+
+ if(image){
+  const img=document.createElement("img");
+  img.src=image;
+  img.alt="UNIVERSE AI generated image";
+  content.appendChild(img);
+
+  const link=document.createElement("a");
+  link.href=image;
+  link.download="universe-ai-image.png";
+  link.textContent="⬇ Download Image";
+  link.className="download";
+  content.appendChild(link);
+ }
+
+ row.appendChild(avatar);
+ row.appendChild(content);
+ chat.appendChild(row);
+ chat.scrollTop=chat.scrollHeight;
+ return row;
+}
+
+function renderHistory(){
+ chat.innerHTML="";
+ if(history.length===0){
+  chat.innerHTML=`
+   <div class="welcome" id="welcome">
+    <div class="biglogo">✦</div>
+    <h1>नमस्ते! मैं UNIVERSE AI हूँ</h1>
+    <p>आज मैं आपकी किस तरह मदद कर सकता हूँ?</p>
+   </div>`;
+  return;
+ }
+
+ history.forEach(item=>{
+  if(item.role==="user" || item.role==="model"){
+   addMessage(item.role==="user"?"user":"bot",item.text);
   }
+ });
 }
 
-function addMessage(text, type) {
-  welcome.style.display = "none";
-  chat.style.display = "block";
+renderHistory();
 
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
+function setMode(value){
+ mode=value;
+ chatMode.classList.toggle("active",mode==="chat");
+ imageMode.classList.toggle("active",mode==="image");
 
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+ promptBox.placeholder=mode==="image"
+ ? "बताइए कैसी इमेज बनानी है..."
+ : "UNIVERSE AI से कुछ भी पूछें...";
 }
 
-function showHistory() {
-  if (history.length === 0) return;
+chatMode.onclick=()=>setMode("chat");
+imageMode.onclick=()=>setMode("image");
 
-  welcome.style.display = "none";
-  chat.style.display = "block";
+soundBtn.onclick=()=>{
+ voiceReply=!voiceReply;
+ soundBtn.classList.toggle("active",voiceReply);
+ soundBtn.textContent=voiceReply?"🔊 Voice ON":"🔊 Voice Reply";
+};
 
-  history.forEach(item => {
-    if (item.role === "user") {
-      addMessage(item.text, "user");
-    } else if (item.role === "model") {
-      addMessage(item.text, "ai");
-    }
-  });
+function speak(text){
+ if(!voiceReply || !("speechSynthesis" in window)) return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-US";
+ utterance.rate=1;
+ window.speechSynthesis.speak(utterance);
 }
 
-async function sendMessage() {
-  const message = input.value.trim();
+async function sendMessage(){
+ const message=promptBox.value.trim();
+ if(!message || busy) return;
 
-  if (!message || send.disabled) return;
+ busy=true;
+ sendBtn.disabled=true;
+ promptBox.value="";
 
-  const previousHistory = history.slice(-20);
+ addMessage("user",message);
 
-  input.value = "";
-  send.disabled = true;
+ if(mode==="image"){
+  const loading=addMessage("bot","🎨 आपकी इमेज बनाई जा रही है...");
 
-  addMessage(message, "user");
-  statusText.textContent = "UNIVERSE AI सोच रहा है...";
+  try{
+   const response=await fetch("/generate-image",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt:message})
+   });
 
-  history.push({
-    role: "user",
-    text: message
-  });
-  saveHistory();
+   const data=await response.json();
 
-  try {
-    const response = await fetch("/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: message,
-        history: previousHistory
-      })
-    });
+   loading.remove();
 
-    const data = await response.json();
+   if(!response.ok || !data.image){
+    addMessage("bot",data.error || "इमेज नहीं बन पाई। दोबारा कोशिश करें।");
+   }else{
+    addMessage("bot",data.reply || "आपकी इमेज तैयार है!",data.image);
+   }
+  }catch(error){
+   loading.remove();
+   addMessage("bot","इमेज बनाने में समस्या हुई। इंटरनेट कनेक्शन जाँचें।");
+  }
 
-    if (!response.ok) {
-      throw new Error(data.reply || "Server error");
-    }
+ }else{
+  const loading=addMessage("bot","UNIVERSE AI सोच रहा है...");
 
-    const reply = data.reply || "कोई जवाब नहीं मिला।";
+  try{
+   const previousHistory=history.slice(-20);
 
-    addMessage(reply, "ai");
+   const response=await fetch("/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     message:message,
+     history:previousHistory
+    })
+   });
 
-    history.push({
-      role: "model",
-      text: reply
-    });
+   const data=await response.json();
+   loading.remove();
 
+   if(!response.ok){
+    addMessage("bot",data.reply || "कुछ समस्या हुई।");
+   }else{
+    const reply=data.reply || "मुझे जवाब नहीं मिला।";
+    addMessage("bot",reply);
+    speak(reply);
+
+    history.push({role:"user",text:message});
+    history.push({role:"model",text:reply});
+    history=history.slice(-40);
     saveHistory();
-    statusText.textContent = "AI Assistant • Online";
-
-  } catch (error) {
-    addMessage("माफ कीजिए, Error आया: " + error.message, "ai");
-    statusText.textContent = "Connection Error";
+   }
+  }catch(error){
+   loading.remove();
+   addMessage("bot","कनेक्शन में समस्या है। थोड़ी देर बाद कोशिश करें।");
   }
+ }
 
-  send.disabled = false;
-  input.focus();
+ busy=false;
+ sendBtn.disabled=false;
+ promptBox.focus();
 }
 
-function clearChat() {
-  if (!confirm("क्या आप पूरी बातचीत मिटाना चाहते हैं?")) return;
+sendBtn.onclick=sendMessage;
 
-  history = [];
-  localStorage.removeItem("universe_history");
-
-  chat.innerHTML = "";
-  chat.style.display = "none";
-  welcome.style.display = "block";
-
-  statusText.textContent = "AI Assistant • Online";
-}
-
-input.addEventListener("keydown", function(e) {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
+promptBox.addEventListener("keydown",function(e){
+ if(e.key==="Enter" && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 });
 
-showHistory();
+document.getElementById("clearBtn").onclick=()=>{
+ if(!confirm("क्या आप पुरानी बातचीत हटाना चाहते हैं?")) return;
+ history=[];
+ saveHistory();
+ if("speechSynthesis" in window) window.speechSynthesis.cancel();
+ renderHistory();
+};
+
+const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+ const recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ micBtn.onclick=()=>{
+  try{
+   recognition.start();
+   micBtn.textContent="🎙️ सुन रहा हूँ...";
+  }catch(e){}
+ };
+
+ recognition.onresult=(event)=>{
+  promptBox.value += event.results[0][0].transcript;
+ };
+
+ recognition.onend=()=>{
+  micBtn.textContent="🎤 Voice";
+ };
+
+ recognition.onerror=()=>{
+  micBtn.textContent="🎤 Voice";
+  alert("Voice उपलब्ध नहीं है। अपने मोबाइल के कीबोर्ड का माइक इस्तेमाल करें।");
+ };
+}else{
+ micBtn.onclick=()=>{
+  alert("इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Gboard का माइक इस्तेमाल करें।");
+ };
+}
 </script>
 
 </body>
