@@ -1,0 +1,21 @@
+{
+  "name": "UNIVERSE AI",
+  "short_name": "UNIVERSE AI",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "icons": [
+    {
+      "src": "/universe.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/universe.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
