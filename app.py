@@ -1,7 +1,8 @@
-from flask import Flask, request, jsonify, send_from_directory
+import os
+import json
 import urllib.request
 import urllib.error
-import json
+from flask import Flask, request, jsonify, send_from_directory
 
 app = Flask(__name__)
 
@@ -12,26 +13,25 @@ def home():
 @app.route("/chat", methods=["POST"])
 def chat():
     message = request.json.get("message", "")
+    key = os.environ.get("GEMINI_API_KEY")
+
+    if not key:
+        return jsonify({"reply": "API Key missing"}), 500
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + key
+
+    data = json.dumps({
+        "contents": [{"parts": [{"text": message}]}]
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json"}
+    )
 
     try:
-        with open(".env", "r") as f:
-            key = f.read().strip().split("=", 1)[1]
-
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + key
-
-        data = json.dumps({
-            "contents": [
-                {"parts": [{"text": message}]}
-            ]
-        }).encode("utf-8")
-
-        req = urllib.request.Request(
-            url,
-            data=data,
-            headers={"Content-Type": "application/json"}
-        )
-
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=60) as response:
             result = json.loads(response.read().decode("utf-8"))
 
         reply = result["candidates"][0]["content"]["parts"][0]["text"]
@@ -39,10 +39,11 @@ def chat():
 
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", errors="replace")
-        return jsonify({"reply": "Error: " + detail}), 500
+        return jsonify({"reply": "API Error: " + detail}), 500
 
     except Exception as e:
         return jsonify({"reply": "Error: " + str(e)}), 500
 
 
-app.run(host="127.0.0.1", port=5000)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
