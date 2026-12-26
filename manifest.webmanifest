@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "UNIVERSE AI",
+  "short_name": "UNIVERSE AI",
+  "description": "Your smart AI assistant for chatting, learning, solving questions and creating content.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/universe.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
