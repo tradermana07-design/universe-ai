@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIVERSE AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d1b;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+h2{
+ color:#40bfff;
+ margin-top:25px;
+ letter-spacing:2px;
+}
+.orb{
+ width:115px;
+ height:115px;
+ margin:25px auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#8eeaff,#1679ff,#071b55);
+ box-shadow:0 0 35px #168bff;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{box-shadow:0 0 20px #168bff}
+ to{box-shadow:0 0 55px #00d9ff}
+}
+#chat{
+ height:45vh;
+ overflow-y:auto;
+ margin:15px;
+ padding:12px;
+ background:#111b30;
+ border-radius:15px;
+ text-align:left;
+}
+.msg{
+ padding:12px;
+ margin:10px 0;
+ border-radius:12px;
+ background:#20304d;
+ white-space:pre-wrap;
+}
+.user{background:#075b91}
+.controls{
+ display:flex;
+ gap:8px;
+ margin:15px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+}
+button{
+ padding:13px;
+ border:0;
+ border-radius:10px;
+ background:#087fff;
+ color:white;
+ font-size:16px;
+}
+</style>
+</head>
+<body>
+<h2>UNIVERSE AI</h2>
+<div class="orb"></div>
+<div id="chat">
+<div class="msg">नमस्ते! मैं UNIVERSE AI हूँ। मुझसे कुछ भी पूछो। ❤️</div>
+</div>
+<div class="controls">
+<input id="message" placeholder="अपना मैसेज लिखें...">
+<button onclick="send()">SEND</button>
+<button onclick="voice()">🎤</button>
+</div>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+
+function addMessage(text,type){
+ let div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+async function send(){
+ let message=input.value.trim();
+ if(!message)return;
+ addMessage("तुम: "+message,"user");
+ input.value="";
+ let loading=document.createElement("div");
+ loading.className="msg";
+ loading.textContent="UNIVERSE AI सोच रहा है...";
+ chat.appendChild(loading);
+ try{
+  let response=await fetch("/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:message})
+  });
+  let data=await response.json();
+  loading.textContent="UNIVERSE AI: "+data.reply;
+  if(response.ok)speak(data.reply);
+ }catch(error){
+  loading.textContent="कनेक्शन में समस्या है। सर्वर चालू है या नहीं जाँचें।";
+ }
+}
+
+function speak(text){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+  let speech=new SpeechSynthesisUtterance(text);
+  speech.lang="hi-IN";
+  speech.rate=1;
+  speechSynthesis.speak(speech);
+ }
+}
+
+function voice(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert("इस ब्राउज़र में Voice सुविधा उपलब्ध नहीं है।");
+  return;
+ }
+ let recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.onresult=function(event){
+  input.value=event.results[0][0].transcript;
+  send();
+ };
+ recognition.start();
+}
+
+input.addEventListener("keydown",function(event){
+ if(event.key==="Enter")send();
+});
+</script>
+</body>
+</html>
